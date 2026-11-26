@@ -5,6 +5,13 @@ userland/system.apfs
 tools/platform-tools/
 *.img
 !garnet-boot.img
+!garnet-dualboot.img
+*.idsig
+*.jks
+tools/hakios-switcher/build/
+__pycache__/
+*.pyc
+backups/
 out/
 *.raw
 *.png
