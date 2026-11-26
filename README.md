@@ -69,8 +69,10 @@ For reliable Adreno 710 GMU init, boot from Android (`adb reboot bootloader`) or
 | Haptics & Torch | Works | PM8350B HV-Haptics (`haptic=5`) + PM6150L 3-channel torch (`torch=3`) |
 | Touch & Buttons | Works | FocalTech `FT3683G` (`touch_poll_us=500`, ~2.4 MHz SPI); Power & Volume keys |
 | Wi-Fi | In Progress / WIP | WCN3990 / Adrastea SNOC (`wifi=1`) + `configd`/`mDNSResponder` running; internet/TLS debugging ongoing |
+| Cellular | Works | **LTE, signal bars, mobile data (`en1` via IPA 5.2), USSD, and Phone keypad calls** (`modem=1 ufs=2`, reads `modem_a` FAT16 directly from UFS with 0 MB extra image size). Reboot phone after a session with the modem. |
+| Bluetooth | Works | WCN3991 controller (`bt=3`, `bluetoothd` + `libhakios.bt.dylib`), toggles & scans in Settings |
 | Audio & ADSP | Partial | ADSP (`adsp=1`) + `battmgr` telemetry active; Garnet AudioReach/SPF speaker path active via `HakiosAudio` |
-| Other Peripherals | Missing | Camera (not yet ported to SM7435), Cellular (~125 MB modem blobs), GPS |
+| Other Peripherals | Missing | Camera (not yet ported to SM7435), GPS, WPA3 |
 
 ## Included Files
 
