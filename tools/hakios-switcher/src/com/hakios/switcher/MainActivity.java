@@ -52,7 +52,7 @@ public class MainActivity extends Activity {
         row.addView(left, lp);
 
         TextView right = new TextView(this);
-        right.setText("Memeriksa...");
+        right.setText("Checking...");
         right.setTextColor(Color.parseColor("#E4E7EC"));
         right.setTextSize(14);
         right.setTypeface(Typeface.DEFAULT_BOLD);
@@ -91,7 +91,6 @@ public class MainActivity extends Activity {
             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(10);
         box.setLayoutParams(lp);
-        // Attach parent view via tag trick not needed; return wrapper through container helper
         tvTitle.setTag(box);
         return tvTitle;
     }
@@ -131,7 +130,7 @@ public class MainActivity extends Activity {
         card.setPadding(dp(18), dp(14), dp(18), dp(14));
 
         TextView cardHdr = new TextView(this);
-        cardHdr.setText("STATUS SISTEM");
+        cardHdr.setText("SYSTEM STATUS");
         cardHdr.setTextColor(Color.parseColor("#6E7B91"));
         cardHdr.setTextSize(11);
         cardHdr.setTypeface(Typeface.DEFAULT_BOLD);
@@ -139,12 +138,12 @@ public class MainActivity extends Activity {
         card.addView(cardHdr);
 
         TextView[] h = new TextView[1];
-        card.addView(makeStatusRow("Akses Root (MagiskSU)", h)); valRoot = h[0];
-        card.addView(makeStatusRow("Mode recovery_a", h)); valRec = h[0];
+        card.addView(makeStatusRow("Root Access (MagiskSU)", h)); valRoot = h[0];
+        card.addView(makeStatusRow("recovery_a Mode", h)); valRec = h[0];
         card.addView(makeStatusRow("iOS UFS (cust + opcust)", h)); valSys = h[0];
-        card.addView(makeStatusRow("Data iOS (rawdump)", h)); valVar = h[0];
-        card.addView(makeStatusRow("Sync Jam Android -> iOS", h)); valClock = h[0];
-        valClock.setText("Otomatis saat Boot");
+        card.addView(makeStatusRow("iOS Data (rawdump)", h)); valVar = h[0];
+        card.addView(makeStatusRow("Clock Sync (Android -> iOS)", h)); valClock = h[0];
+        valClock.setText("Auto on Boot");
         valClock.setTextColor(Color.parseColor("#30D158"));
 
         root.addView(card);
@@ -159,13 +158,13 @@ public class MainActivity extends Activity {
         root.addView(section1);
 
         TextView tBoot = makeButton(
-            "Boot ke iOS 16.5",
-            "Sync jam real-time Android lalu reboot langsung ke iOS tanpa PC. Untuk balik ke Android, tahan tombol Power 10 detik.",
+            "Boot to iOS 16.5",
+            "Syncs live Android time and reboots directly into iOS without a PC. Hold Power for 10s anytime to return to Android.",
             Color.parseColor("#0A84FF"), Color.parseColor("#389CFF"), Color.WHITE,
             v -> confirmAndRun(
-                "Boot ke iOS 16.5?",
-                "Jam real-time Android akan disinkronkan ke iOS dan HP akan reboot ke iOS 16.5.\n\nUntuk kembali ke OxygenOS 16 kapan saja, cukup tahan tombol Power ~10 detik.",
-                "Boot ke iOS",
+                "Boot to iOS 16.5?",
+                "Your live Android clock will be synced to iOS and the device will reboot into iOS 16.5.\n\nHold the Power button for ~10 seconds anytime to return to Android.",
+                "Boot to iOS",
                 () -> RootOps.bootToIos(this)
             )
         );
@@ -174,7 +173,7 @@ public class MainActivity extends Activity {
 
         // Recovery & Maintenance section
         TextView section2 = new TextView(this);
-        section2.setText("PENGATURAN RECOVERY & UTILITAS");
+        section2.setText("RECOVERY & UTILITIES");
         section2.setTextColor(Color.parseColor("#6E7B91"));
         section2.setTextSize(11);
         section2.setTypeface(Typeface.DEFAULT_BOLD);
@@ -182,13 +181,13 @@ public class MainActivity extends Activity {
         root.addView(section2);
 
         TextView tEnable = makeButton(
-            "Aktifkan Trigger HakiOS di recovery_a",
-            "Pasang garnet-dualboot.img agar kombinasi tombol Vol Up + Power juga langsung masuk iOS.",
+            "Enable HakiOS Trigger on recovery_a",
+            "Flash garnet-dualboot.img to recovery_a so Vol Up + Power also boots directly into iOS.",
             Color.parseColor("#182030"), Color.parseColor("#2A364F"), Color.parseColor("#E8EEF9"),
             v -> confirmAndRun(
-                "Aktifkan Trigger Dual-Boot?",
-                "Memasang garnet-dualboot.img (2.51 MiB) ke recovery_a. boot_a Android dan userdata 199 GB tetap 100% utuh.",
-                "Aktifkan",
+                "Enable Dual-Boot Trigger?",
+                "Flashes garnet-dualboot.img (2.51 MiB) to recovery_a. Android boot_a and 199 GB userdata remain 100% untouched.",
+                "Enable",
                 RootOps::enableDualBootTrigger
             )
         );
@@ -197,11 +196,11 @@ public class MainActivity extends Activity {
 
         TextView tRestore = makeButton(
             "Restore Original Recovery",
-            "Kembalikan recovery_a asli dari backup (100 MiB) jika butuh masuk TWRP / OrangeFox / Recovery bawaan.",
+            "Restore the original 100 MiB recovery_a backup when you need TWRP, OrangeFox, or stock recovery.",
             Color.parseColor("#182030"), Color.parseColor("#2A364F"), Color.parseColor("#E8EEF9"),
             v -> confirmAndRun(
-                "Restore Recovery Asli?",
-                "Mengembalikan backup /data/adb/hakios/recovery_a_orig.img ke recovery_a.",
+                "Restore Original Recovery?",
+                "Restores /data/adb/hakios/recovery_a_orig.img back to recovery_a.",
                 "Restore",
                 RootOps::restoreOriginalRecovery
             )
@@ -210,12 +209,12 @@ public class MainActivity extends Activity {
         root.addView(btnRestoreRec);
 
         TextView tFb = makeButton(
-            "Reboot ke Fastboot Mode",
-            "Masuk bootloader Fastboot untuk update payload atau debugging dari PC.",
+            "Reboot to Fastboot Mode",
+            "Enter bootloader Fastboot mode for PC payload updates or debugging.",
             Color.parseColor("#151923"), Color.parseColor("#252C3B"), Color.parseColor("#D0D7E3"),
             v -> confirmAndRun(
-                "Reboot ke Fastboot?",
-                "HP akan reboot ke mode Fastboot (bootloader).",
+                "Reboot to Fastboot?",
+                "The device will reboot into Fastboot (bootloader) mode.",
                 "Reboot Fastboot",
                 RootOps::rebootFastboot
             )
@@ -224,8 +223,8 @@ public class MainActivity extends Activity {
         root.addView(btnFastboot);
 
         TextView tReset = makeButton(
-            "Reset Data iOS (/private/var)",
-            "Hapus data iOS saja di rawdump (300 MiB) agar iOS mulai fresh di boot berikutnya. Data Android tidak tersentuh.",
+            "Reset iOS Data (/private/var)",
+            "Wipes only iOS user data on rawdump (300 MiB) so iOS starts fresh on next boot. Android data is never touched.",
             Color.parseColor("#231417"), Color.parseColor("#5C232A"), Color.parseColor("#FF6B6B"),
             v -> confirmDoubleReset()
         );
@@ -242,7 +241,7 @@ public class MainActivity extends Activity {
         root.addView(btnRefresh);
 
         footerLog = new TextView(this);
-        footerLog.setText("Tips: Tambahkan tile 'Boot iOS 16.5' di Quick Settings panel notifikasi OxygenOS untuk akses 1-swipe!");
+        footerLog.setText("Tip: Add the 'Boot iOS 16.5' tile to your Android Quick Settings panel for 1-swipe access!");
         footerLog.setTextColor(Color.parseColor("#667085"));
         footerLog.setTextSize(12);
         footerLog.setPadding(dp(4), dp(18), dp(4), dp(8));
@@ -262,7 +261,7 @@ public class MainActivity extends Activity {
         bg.execute(() -> {
             RootOps.Status st = RootOps.probeStatus();
             ui.post(() -> {
-                valRoot.setText(st.hasRoot ? "Aktif (uid=0, slot " + st.slot + ")" : "Ditolak");
+                valRoot.setText(st.hasRoot ? "Granted (uid=0, slot " + st.slot + ")" : "Denied");
                 valRoot.setTextColor(Color.parseColor(st.hasRoot ? "#30D158" : "#FF453A"));
 
                 valRec.setText(st.recoveryMode);
@@ -275,11 +274,11 @@ public class MainActivity extends Activity {
                 }
 
                 boolean allSys = st.systemReady && st.payloadReady;
-                valSys.setText(allSys ? "Siap (APFS + XNUP)" : "Belum Lengkap");
+                valSys.setText(allSys ? "Ready (APFS + XNUP)" : "Not Staged");
                 valSys.setTextColor(Color.parseColor(allSys ? "#30D158" : "#FF453A"));
 
                 valVar.setText(st.varState);
-                valVar.setTextColor(Color.parseColor(st.varState.startsWith("Aktif") ? "#30D158" : "#FF9F0A"));
+                valVar.setTextColor(Color.parseColor(st.varState.startsWith("Active") ? "#30D158" : "#FF9F0A"));
 
                 if (!st.detail.isEmpty()) {
                     footerLog.setText(st.detail);
@@ -296,20 +295,20 @@ public class MainActivity extends Activity {
         new AlertDialog.Builder(this)
             .setTitle(title)
             .setMessage(msg)
-            .setNegativeButton("Batal", null)
+            .setNegativeButton("Cancel", null)
             .setPositiveButton(okText, (d, w) -> {
-                Toast.makeText(this, "Memproses...", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Working...", Toast.LENGTH_SHORT).show();
                 bg.execute(() -> {
                     String err = op.run();
                     ui.post(() -> {
                         if (err != null) {
                             new AlertDialog.Builder(this)
-                                .setTitle("Gagal")
+                                .setTitle("Failed")
                                 .setMessage(err)
                                 .setPositiveButton("OK", null)
                                 .show();
                         } else {
-                            Toast.makeText(this, "Berhasil!", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(this, "Done!", Toast.LENGTH_SHORT).show();
                             refreshStatus();
                         }
                     });
@@ -320,13 +319,13 @@ public class MainActivity extends Activity {
 
     private void confirmDoubleReset() {
         new AlertDialog.Builder(this)
-            .setTitle("Reset Data iOS (/private/var)?")
-            .setMessage("Semua catatan, setting Wi-Fi, dan file di dalam iOS (rawdump 300 MiB) akan dihapus. Data Android (199 GB) tetap 100% aman.")
-            .setNegativeButton("Batal", null)
-            .setPositiveButton("Lanjut", (d, w) -> confirmAndRun(
-                "Konfirmasi Terakhir",
-                "Yakin ingin menghapus partisi data iOS (rawdump) sekarang?",
-                "Ya, Reset iOS",
+            .setTitle("Reset iOS Data (/private/var)?")
+            .setMessage("All notes, Wi-Fi settings, and files inside iOS (rawdump 300 MiB) will be erased. Your Android data remains 100% safe.")
+            .setNegativeButton("Cancel", null)
+            .setPositiveButton("Continue", (d, w) -> confirmAndRun(
+                "Final Confirmation",
+                "Are you sure you want to wipe the iOS data partition (rawdump) now?",
+                "Yes, Reset iOS",
                 RootOps::resetIosUserData
             ))
             .show();

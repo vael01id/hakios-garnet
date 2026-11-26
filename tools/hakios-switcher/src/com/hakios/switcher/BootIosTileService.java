@@ -21,9 +21,9 @@ public class BootIosTileService extends TileService {
     public void onClick() {
         super.onClick();
         AlertDialog dialog = new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-            .setTitle("Boot ke iOS 16.5?")
-            .setMessage("Sync jam real-time Android lalu reboot langsung ke HakiOS iOS 16.5?")
-            .setNegativeButton("Batal", null)
+            .setTitle("Boot to iOS 16.5?")
+            .setMessage("Sync live Android clock and reboot directly into HakiOS iOS 16.5?")
+            .setNegativeButton("Cancel", null)
             .setPositiveButton("Boot iOS", (d, w) -> {
                 new Thread(() -> {
                     String err = RootOps.bootToIos(getApplicationContext());

@@ -85,7 +85,7 @@ public final class RootOps {
         CmdResult r = runSu(script);
         if (r.code != 0) {
             s.hasRoot = false;
-            s.detail = r.stderr.isEmpty() ? "Root (MagiskSU) ditolak atau tidak tersedia." : r.stderr;
+            s.detail = r.stderr.isEmpty() ? "Root access (MagiskSU / KernelSU) was denied or is unavailable." : r.stderr;
             return s;
         }
         String recSha = "", dualSha = "", bakSha = "", custM = "", payM = "", varSig = "";
@@ -110,16 +110,16 @@ public final class RootOps {
         } else if (!recSha.isEmpty() && recSha.equals(bakSha)) {
             s.recoveryMode = "Original Recovery";
         } else {
-            s.recoveryMode = "Custom / Lainnya";
+            s.recoveryMode = "Custom / Other";
         }
         s.systemReady = "4e585342".equalsIgnoreCase(custM); // "NXSB"
         s.payloadReady = "584e5550".equalsIgnoreCase(payM); // "XNUP"
         if ("4858".equalsIgnoreCase(varSig)) {
-            s.varState = "Aktif (HFSX Journaled 300 MiB)";
+            s.varState = "Active (HFSX Journaled 300 MiB)";
         } else if ("482b".equalsIgnoreCase(varSig)) {
-            s.varState = "Aktif (HFS+ 300 MiB)";
+            s.varState = "Active (HFS+ 300 MiB)";
         } else {
-            s.varState = "Belum terformat (auto-format di Boot #1)";
+            s.varState = "Unformatted (auto-formats on Boot #1)";
         }
         return s;
     }
@@ -145,11 +145,11 @@ public final class RootOps {
                 + "sync\n";
             CmdResult r = runSu(script);
             if (r.code != 0) {
-                return "Gagal sync clock ke opcust: " + r.stderr;
+                return "Failed to sync live clock to opcust: " + r.stderr;
             }
             return null;
         } catch (Exception e) {
-            return "Error sync clock: " + e.getMessage();
+            return "Clock sync error: " + e.getMessage();
         }
     }
 
@@ -163,7 +163,7 @@ public final class RootOps {
             + "dd if=" + DUAL_IMG + " of=" + DEV_RECOVERY + " bs=4096 conv=notrunc status=none\n"
             + "sync\n";
         CmdResult r = runSu(script);
-        return r.code == 0 ? null : ("Gagal flash HakiOS Dual-Boot ke recovery_a: " + r.stderr);
+        return r.code == 0 ? null : ("Failed to flash HakiOS Dual-Boot to recovery_a: " + r.stderr);
     }
 
     public static String restoreOriginalRecovery() {
@@ -175,7 +175,7 @@ public final class RootOps {
             + "dd if=" + ORIG_IMG + " of=" + DEV_RECOVERY + " bs=1048576 status=none\n"
             + "sync\n";
         CmdResult r = runSu(script);
-        return r.code == 0 ? null : ("Gagal restore recovery asli: " + r.stderr);
+        return r.code == 0 ? null : ("Failed to restore original recovery: " + r.stderr);
     }
 
     public static String resetIosUserData() {
@@ -186,14 +186,14 @@ public final class RootOps {
             + "dd if=/dev/zero of=" + DEV_RAWDUMP + " bs=1048576 count=1 conv=notrunc status=none\n"
             + "sync\n";
         CmdResult r = runSu(script);
-        return r.code == 0 ? null : ("Gagal reset rawdump: " + r.stderr);
+        return r.code == 0 ? null : ("Failed to reset rawdump: " + r.stderr);
     }
 
     public static String bootToIos(Context ctx) {
         Status st = probeStatus();
-        if (!st.hasRoot) return "Root MagiskSU tidak tersedia.";
+        if (!st.hasRoot) return "Root access (MagiskSU / KernelSU) is unavailable.";
         if (!st.systemReady || !st.payloadReady) {
-            return "System iOS atau payload di cust/opcust belum siap.";
+            return "iOS system or payload in cust/opcust is not staged yet.";
         }
         if (!"HakiOS Dual-Boot Active".equals(st.recoveryMode)) {
             String err = enableDualBootTrigger();
@@ -202,11 +202,11 @@ public final class RootOps {
         String clkErr = syncLiveClockToOpcust(ctx);
         if (clkErr != null) return clkErr;
         CmdResult r = runSu("sync && reboot recovery");
-        return r.code == 0 ? null : ("Gagal reboot recovery: " + r.stderr);
+        return r.code == 0 ? null : ("Failed to reboot into recovery: " + r.stderr);
     }
 
     public static String rebootFastboot() {
         CmdResult r = runSu("sync && reboot bootloader");
-        return r.code == 0 ? null : ("Gagal reboot fastboot: " + r.stderr);
+        return r.code == 0 ? null : ("Failed to reboot into Fastboot: " + r.stderr);
     }
 }
